@@ -1,12 +1,12 @@
 # SendMQ Python SDK
 
-The package requires Python 3.10 or newer and uses the standard library. Install the wheel from [GitHub Releases](https://github.com/lelianto/sendmq-python/releases/tag/v0.1.0).
+The package requires Python 3.10 or newer and uses the standard library.
 
 ```sh
-python -m pip install https://github.com/lelianto/sendmq-python/releases/download/v0.1.0/sendmq-0.1.0-py3-none-any.whl
+python -m pip install sendmq==0.1.0
 ```
 
-From a SendMQ monorepo checkout, use `python -m pip install ./sdk/python`.
+The wheel is also available from [GitHub Releases](https://github.com/lelianto/sendmq-python/releases/tag/v0.1.0). From a SendMQ monorepo checkout, use `python -m pip install ./sdk/python`.
 
 ```python
 import os
