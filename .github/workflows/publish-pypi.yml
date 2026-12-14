@@ -1,0 +1,26 @@
+name: Publish SendMQ to PyPI
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Download and verify the tested wheel
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          wheel=sendmq-0.1.0-py3-none-any.whl
+          curl -fsSL "https://github.com/lelianto/sendmq-python/releases/download/v0.1.0/$wheel" -o "dist/$wheel"
+          echo "d5ca8ee6f1bfdb735e4a8a667096ee74a8da9f1be59d0b17d6bec111e7619eaa  dist/$wheel" | sha256sum --check
+      - name: Publish the wheel
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          attestations: false
