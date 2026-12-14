@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sendmq"
+version = "0.1.0"
+description = "Python client for SendMQ jobs, webhooks, and schedules"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/lelianto/sendmq-python"
+Documentation = "https://sendmq.com/docs"
